@@ -10,6 +10,7 @@ namespace ZenFit.src
         static void Main(string[] args)
         {
             Console.WriteLine("This is just for demonstrating the use of revert command.");
+            asdfladfk;
             string homeSelection, dashboardSelection = "";
             try
             {
