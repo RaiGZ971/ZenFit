@@ -1,24 +1,28 @@
 ﻿using System;
+using System.Net.NetworkInformation;
+using ZenFit.src.utils;
 
 namespace ZenFit.src.modules
 {
     internal class User
     {
         public static string ID { get; set; }
-        public string Name { get; set; }
-        private string Passcode { get; set; }
+        public static string Name { get; set; }
+        public static string Passcode { get; set; }
 
-        public User(string name, string passcode) {
-            Name = name;
-            Passcode = passcode;
-        }
-
-        public static string getUser(string name, string passcode)
+        public User(string name, string password)
         {
-            return "Get User";
+            ID = Generate.ID();
+            Name = name;
+            Passcode = Authentication.getHash(password);
+        }
+        public static void getUser()
+        {
+            Console.WriteLine("User Details:");
+            Console.WriteLine($"User: {Name}\nPasscode: {Passcode} \nID: {ID}");
         }
 
-        public string getAllUsers()
+        public static string getAllUsers()
         {
             return "Get All Users";
         }

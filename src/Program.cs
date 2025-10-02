@@ -1,4 +1,5 @@
 ﻿using System;
+using ZenFit.src.console;
 using ZenFit.src.modules;
 
 
@@ -8,18 +9,61 @@ namespace ZenFit.src
     {
         static void Main(string[] args)
         {
+            string homeSelection, dashboardSelection = "";
             try
             {
-                Console.Write("Enter weight(kg): ");
-                float weight = float.Parse(Console.ReadLine());
+                do
+                {
+                    homeSelection = SelectionPrinter.home();
 
-                Console.Write("Enter height(m): ");
-                float height = float.Parse(Console.ReadLine());
+                    switch (homeSelection)
+                    {
+                        case "login":
+                            User.getUser();
+                            dashboardSelection = SelectionPrinter.dashboard();
+                            break;
+                        case "register":
+                            User.getUser();
+                            OutputPrinter.registrationSuccess();
+                            SelectionPrinter.setup();
+                            BodyStatusSelection.getStatusSelection();
+                            OutputPrinter.setupSuccess();
+                            dashboardSelection = SelectionPrinter.dashboard();
+                            break;
+                    }
+
+                    if(dashboardSelection.Length != 0)
+                    {
+                        do
+                        {
+                            switch(dashboardSelection)
+                            {
+                                case "generate workout plan":
+                                    Console.WriteLine("LOGIC: Generating Workout Plan");
+                                    break;
+                                case "show calendar":
+                                    Console.WriteLine("LOGIC: Showing Calendar");
+                                    break;
+                                case "increase difficulty":
+                                    Console.WriteLine("LOGIC: Increasing Difficulty");
+                                    break;
+                                case "update body status":
+                                    Console.WriteLine("LOGIC: Updating Body Status");
+                                    break;
+                                case "logout":
+                                    Console.WriteLine("LOGIC: Logging out");
+                                    break;
+                            }
+                        } while (dashboardSelection != "logout");
+                    }
+
+                    Console.Clear();
+                } while (homeSelection != "exit");
             }
             catch (Exception ex)
             {
                 Console.WriteLine("Error: " + ex.Message);
-            }  
+            }
         }
     }
 }
