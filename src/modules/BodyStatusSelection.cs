@@ -1,17 +1,41 @@
 ﻿using System;
+using ZenFit.src.modules;
 
 namespace ZenFit.src.modules
 {
     internal class BodyStatusSelection
     {
-        public static void createStatusSelection()
-        {
-            Console.WriteLine("Create Status");
-        }
+        public static string ID { get; set; }
+        public static string Body_Type { get; set; }
+        public static float Height { get; set; }
+        public static float Weight { get; set; }
+        public static float BMI { get; set; }
+        public static string Classification { get; set; }
+        public static string Goal { get; set; }
 
-        public static string getStatusSelection()
+        public BodyStatusSelection(string bodyType, float height, float weight, string goal)
         {
-            return "Get Status";
+            object[] bmiClassification = getBodyMassIndex(height, weight);
+
+            ID = User.ID;
+            Body_Type = bodyType;
+            Height = height;
+            Weight = weight;
+            BMI = (float)bmiClassification[0];
+            Classification = (string)bmiClassification[1];
+            Goal = goal;
+        }
+        public static void getStatusSelection()
+        {
+            Console.WriteLine($"Status Selection:\n" +
+                $"ID: {ID}\n" +
+                $"Body Type: {Body_Type}\n" +
+                $"Height (m): {Height}\n" +
+                $"Weight (kg): {Weight}\n" +
+                $"BMI: {BMI}\n" +
+                $"Classification: {Classification}\n" +
+                $"Goal: {Goal}");
+
         }
 
         public static string updateStatusSelection()
@@ -24,9 +48,8 @@ namespace ZenFit.src.modules
             return "Delete Status";
         }
 
-        public static string getBodyMassIndex(float height, float weight)
+        public static object[] getBodyMassIndex(float height, float weight)
         {
-
             string classification;
             float bmi = weight / (height * height);
 
@@ -41,7 +64,7 @@ namespace ZenFit.src.modules
             else
                 classification = "Extreme Obesity";
 
-            return classification;
+            return [bmi, classification];
         }
     }
 }
