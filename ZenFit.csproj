@@ -8,6 +8,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Folder Include="src\fileStorage\" />
     <Folder Include="src\services\" />
   </ItemGroup>
 
