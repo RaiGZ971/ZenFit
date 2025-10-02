@@ -1,8 +1,6 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using ZenFit.src.modules;
+
 
 namespace ZenFit.src.console
 {
@@ -22,8 +20,9 @@ namespace ZenFit.src.console
                 Console.Write("Confirm Passcode: ");
                 confirmPasscode = Console.ReadLine();
 
-            }while(passcode != confirmPasscode && name.Length == 0);
-
+            }while(passcode != confirmPasscode || name.Length == 0);
+                
+            User user = new User(name, passcode);
         }
 
         public static void login()
@@ -33,9 +32,14 @@ namespace ZenFit.src.console
             {
                 Console.Write("Name: ");
                 name = Console.ReadLine();
+
                 Console.Write("Passcode: ");
                 passcode = Console.ReadLine();
-            }while(name.Length == 0 || passcode.Length == 0);
+
+            }while(name.Length == 0);
+
+            User.Name = name;
+            User.Passcode = passcode;
         }
     }
 }
