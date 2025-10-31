@@ -10,9 +10,9 @@ namespace ZenFit.src.console
 
             Console.WriteLine("\nWelcome to ZenFit!\n");
             Console.WriteLine("Please select an option:");
-            Console.WriteLine("1. Login (type 'login')");
-            Console.WriteLine("2. Register (type 'register')");
-            Console.WriteLine("3. Exit (type 'exit')");
+            Console.WriteLine("1. Login");
+            Console.WriteLine("2. Register");
+            Console.WriteLine("3. Exit");
 
             Console.Write("\nSelection: ");
             string selection = Console.ReadLine().ToLower();
@@ -108,7 +108,7 @@ namespace ZenFit.src.console
             Console.Write("\nSelection: ");
             string selection = Console.ReadLine().ToLower();
 
-            switch (selection) 
+            switch (selection)
             {
                 case "generate workout plan":
                     Console.Clear();

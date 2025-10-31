@@ -1,14 +1,26 @@
 ﻿using System;
+using Microsoft.Extensions.Configuration;
 using ZenFit.src.console;
 using ZenFit.src.modules;
+using ZenFit.src.services;
 
 
 namespace ZenFit.src
 {
-    class Program
+    internal class Program
     {
         static void Main(string[] args)
         {
+
+            var configuration = new ConfigurationBuilder()
+                .AddUserSecrets<Program>()
+                .AddEnvironmentVariables()
+                .Build();
+
+            var exerciseDB = new services.ExerciseDB(configuration);
+            Console.WriteLine("API Key Retrieved Successfully");
+
+            exerciseDB.getApiKey();
             string homeSelection, dashboardSelection = "";
             try
             {
@@ -32,11 +44,11 @@ namespace ZenFit.src
                             break;
                     }
 
-                    if(dashboardSelection.Length != 0)
+                    if (dashboardSelection.Length != 0)
                     {
                         do
                         {
-                            switch(dashboardSelection)
+                            switch (dashboardSelection)
                             {
                                 case "generate workout plan":
                                     Console.WriteLine("LOGIC: Generating Workout Plan");

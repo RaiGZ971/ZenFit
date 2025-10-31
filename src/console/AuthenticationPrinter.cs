@@ -20,8 +20,8 @@ namespace ZenFit.src.console
                 Console.Write("Confirm Passcode: ");
                 confirmPasscode = Console.ReadLine();
 
-            }while(passcode != confirmPasscode || name.Length == 0);
-                
+            } while (passcode != confirmPasscode || name.Length == 0);
+
             User user = new User(name, passcode);
         }
 
@@ -36,7 +36,7 @@ namespace ZenFit.src.console
                 Console.Write("Passcode: ");
                 passcode = Console.ReadLine();
 
-            }while(name.Length == 0);
+            } while (name.Length == 0);
 
             User.Name = name;
             User.Passcode = passcode;
